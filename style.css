@@ -10,7 +10,7 @@ body {
   margin: 0;
   min-height: 100vh;
   padding: 35px 15px;
-  background: #eed7ee;
+  background: #70fff5;
   color: #a600ff;
   font-family: "Trebuchet MS", Arial, sans-serif;
 }
@@ -57,12 +57,12 @@ h1 span {
   font-size: 12px;
   letter-spacing: 4px;
   font-weight: bold;
-  color: #a77da9;
+  color: #f200ff;
 }
 
 .intro-line {
   font-size: 14px;
-  color: #8e719e;
+  color: #ff00ea;
 }
 
 
@@ -104,7 +104,7 @@ h1 span {
   font-size: 11px;
   font-weight: bold;
   letter-spacing: 3px;
-  color: #71518b;
+  color: #0011ff;
 }
 
 .power-light {
@@ -129,8 +129,8 @@ h1 span {
 .screen {
   position: relative;
   min-height: 420px;
-  background: #38cdff;
-  border: 3px solid #3700ff;
+  background: #e5ff24;
+  border: 3px solid #edc635;
   border-radius: 13px;
   overflow: hidden;
 }
@@ -358,7 +358,7 @@ h1 span {
   padding: 9px;
   background: #f9dfec;
   border-radius: 9px;
-  color: #805b88;
+  color: #d456f0;
   font-weight: bold;
 }
 
@@ -698,12 +698,12 @@ h1 span {
 .bottom-controls button {
   padding: 7px 17px;
   border-radius: 20px;
-  background: #715784;
+  background: #aa33ff;
   color: white;
   font-size: 9px;
   font-weight: bold;
   letter-spacing: 1px;
-  box-shadow: 0 3px 0 #513c62;
+  box-shadow: 0 3px 0 #af61ef;
 }
 
 
@@ -798,3 +798,52 @@ footer small {
 
 }
 
+/* COLOURFUL SNOW BACKGROUND */
+
+#snow-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.page {
+    position: relative;
+    z-index: 1;
+}
+
+
+#garden-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.page {
+    position: relative;
+    z-index: 1;
+}
+
+/* WELCOME SUNRISE ANIMATION */
+
+#welcome-animation {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 10px;
+    margin: 10px auto;
+}
+
+#welcome-animation canvas {
+    display: block;
+    width: 100% !important;
+    height: auto !important;
+    cursor: pointer;
+}

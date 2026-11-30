@@ -1,4 +1,7 @@
 
+// ========================================
+// MATI'S PLAYROOM
+// ========================================
 
 let currentPage = "welcome";
 let secretClicks = 0;
@@ -8,7 +11,9 @@ let bestScore = Number(
 );
 
 
-
+// ========================================
+// PAGE NAVIGATION
+// ========================================
 
 function showPage(pageName) {
 
@@ -23,27 +28,15 @@ function showPage(pageName) {
 
   selectedPage.classList.add("active");
 
+  if (pageName !== "game") {
+    playing = false;
+  }
+
   currentPage = pageName;
-
 }
 
 
-/* -------------------------------
-   WELCOME SCREEN
--------------------------------- */
-
-
-  
-
-
-function draw() {
-  background(0);
-
- 
-
-    
-  
-}
+// WELCOME SCREEN
 
 document.getElementById("start-button")
   .addEventListener("click", function() {
@@ -53,9 +46,7 @@ document.getElementById("start-button")
   });
 
 
-/* -------------------------------
-   MENU NAVIGATION
--------------------------------- */
+// MENU NAVIGATION
 
 document.querySelectorAll(".menu-card")
   .forEach(button => {
@@ -75,7 +66,7 @@ document.querySelectorAll(".menu-card")
   });
 
 
-
+// BACK BUTTONS
 
 document.querySelectorAll(".back-button")
   .forEach(button => {
@@ -89,6 +80,7 @@ document.querySelectorAll(".back-button")
   });
 
 
+// CONSOLE A BUTTON
 
 document.getElementById("a-button")
   .addEventListener("click", function() {
@@ -112,6 +104,7 @@ document.getElementById("a-button")
   });
 
 
+// CONSOLE B BUTTON
 
 document.getElementById("b-button")
   .addEventListener("click", function() {
@@ -129,6 +122,7 @@ document.getElementById("b-button")
   });
 
 
+// CONSOLE START BUTTON
 
 document.getElementById("console-start")
   .addEventListener("click", function() {
@@ -148,6 +142,8 @@ document.getElementById("console-start")
   });
 
 
+// CONSOLE SELECT BUTTON
+
 document.getElementById("select-button")
   .addEventListener("click", function() {
 
@@ -162,7 +158,7 @@ document.getElementById("select-button")
   });
 
 
-
+// SECRET PAGE
 
 document.querySelector(".welcome-logo")
   .addEventListener("click", function() {
@@ -180,6 +176,9 @@ document.querySelector(".welcome-logo")
   });
 
 
+// ========================================
+// MINI GAME
+// ========================================
 
 let score = 0;
 let timeLeft = 30;
@@ -194,7 +193,7 @@ let gameEndTime = 0;
 let targetCanvas;
 
 
-
+// GAME CANVAS
 
 function setup() {
 
@@ -210,6 +209,7 @@ function setup() {
 }
 
 
+// GAME ANIMATION
 
 function draw() {
 
@@ -221,7 +221,9 @@ function draw() {
 
     updateTimer();
 
-    drawTarget();
+    if (playing) {
+      drawTarget();
+    }
 
   }
 
@@ -234,9 +236,7 @@ function draw() {
 }
 
 
-/* -------------------------------
-   DECORATIVE STARS
--------------------------------- */
+// DECORATIVE STARS
 
 function drawDecorations() {
 
@@ -254,9 +254,7 @@ function drawDecorations() {
 }
 
 
-/* -------------------------------
-   IDLE SCREEN
--------------------------------- */
+// IDLE SCREEN
 
 function drawIdleScreen() {
 
@@ -264,20 +262,20 @@ function drawIdleScreen() {
 
   textSize(14);
 
-  text("READY WHEN YOU ARE ♡", width / 2, height / 2);
+  text(
+    "READY WHEN YOU ARE ♡",
+    width / 2,
+    height / 2
+  );
 
 }
 
 
-/* -------------------------------
-   DRAW TARGET
--------------------------------- */
+// DRAW TARGET
 
 function drawTarget() {
 
   let pulse = sin(frameCount * 0.08) * 4;
-
-  // Outer circle
 
   fill("#f3b4d0");
 
@@ -290,8 +288,6 @@ function drawTarget() {
     circleY,
     circleSize + pulse
   );
-
-  // Inner highlight
 
   noStroke();
 
@@ -306,7 +302,7 @@ function drawTarget() {
 }
 
 
-
+// PREPARE GAME
 
 function prepareGame() {
 
@@ -329,17 +325,13 @@ function prepareGame() {
 }
 
 
-/* -------------------------------
-   GAME START BUTTON
--------------------------------- */
+// GAME START BUTTON
 
 document.getElementById("game-start-button")
   .addEventListener("click", startGame);
 
 
-/* -------------------------------
-   START GAME
--------------------------------- */
+// START GAME
 
 function startGame() {
 
@@ -369,9 +361,7 @@ function startGame() {
 }
 
 
-/* -------------------------------
-   RANDOM CIRCLE POSITION
--------------------------------- */
+// RANDOM CIRCLE POSITION
 
 function moveCircle() {
 
@@ -390,15 +380,17 @@ function moveCircle() {
 }
 
 
+// GAME MOUSE INTERACTION
 
+function mousePressed(event) {
 
-function mousePressed() {
+  if (!event || event.target !== targetCanvas.elt) {
+    return;
+  }
 
   if (!playing || currentPage !== "game") {
     return;
   }
-
-  // Ignore clicks outside the canvas
 
   if (
     mouseX < 0 ||
@@ -432,7 +424,7 @@ function mousePressed() {
 }
 
 
-
+// GAME TIMER
 
 function updateTimer() {
 
@@ -455,17 +447,13 @@ function updateTimer() {
 }
 
 
-/* -------------------------------
-   FINISH GAME
--------------------------------- */
+// FINISH GAME
 
 function finishGame() {
 
   if (!playing) return;
 
   playing = false;
-
-  // Save high score
 
   if (score > bestScore) {
 
@@ -478,39 +466,39 @@ function finishGame() {
 
   }
 
-  // Update results
-
   document.getElementById("final-score")
     .textContent = score;
 
   document.getElementById("final-best")
     .textContent = bestScore;
 
-  // Personalised messages
-
   let message;
 
   if (score < 10) {
 
-    message = "Every little adventure starts somewhere! ♡";
+    message =
+      "Every little adventure starts somewhere! ♡";
 
   }
 
   else if (score < 20) {
 
-    message = "Not bad at all! You're getting there! ✨";
+    message =
+      "Not bad at all! You're getting there! ✨";
 
   }
 
   else if (score < 30) {
 
-    message = "Look at you go! Amazing clicking skills! 💗";
+    message =
+      "Look at you go! Amazing clicking skills! 💗";
 
   }
 
   else {
 
-    message = "SUPERSTAR! You absolutely smashed it! 🌟";
+    message =
+      "SUPERSTAR! You absolutely smashed it! 🌟";
 
   }
 
@@ -522,9 +510,7 @@ function finishGame() {
 }
 
 
-/* -------------------------------
-   PLAY AGAIN
--------------------------------- */
+// PLAY AGAIN
 
 document.getElementById("again-button")
   .addEventListener("click", function() {
@@ -538,9 +524,7 @@ document.getElementById("again-button")
   });
 
 
-/* -------------------------------
-   KEYBOARD CONTROLS
--------------------------------- */
+// KEYBOARD CONTROLS
 
 function keyPressed() {
 
@@ -576,3 +560,339 @@ function keyPressed() {
 
 }
 
+
+// ========================================
+// INTERACTIVE FLOWER GARDEN
+// ========================================
+
+// References:
+// https://p5js.org/tutorials/data-structure-garden/
+// https://p5js.org/reference/p5/p5/
+
+// Separate p5 instance for the background
+
+new p5(function(p) {
+
+  let flowers = [];
+
+
+  // CREATE A FLOWER
+
+  function createFlower(x, y) {
+
+    return {
+
+      x: x,
+
+      y: y,
+
+      size: p.random(20, 75),
+
+      lifespan: p.random(255, 300),
+
+      color: p.color(
+        p.random(255),
+        p.random(255),
+        p.random(255)
+      )
+
+    };
+
+  }
+
+
+  // PLANT RANDOM FLOWERS
+
+  function plantRandomFlower() {
+
+    flowers.push(
+
+      createFlower(
+        p.random(p.width),
+        p.random(p.height)
+      )
+
+    );
+
+  }
+
+
+  // GARDEN CANVAS
+
+  p.setup = function() {
+
+    let garden = p.createCanvas(
+      p.windowWidth,
+      p.windowHeight
+    );
+
+    garden.parent("garden-container");
+
+    // Initial flowers
+
+    for (let i = 0; i < 35; i++) {
+
+      plantRandomFlower();
+
+    }
+
+  };
+
+
+  // ANIMATE THE GARDEN
+
+  p.draw = function() {
+
+    p.clear();
+
+    // Automatically grow new flowers
+
+    if (
+      p.frameCount % 8 === 0 &&
+      flowers.length < 70
+    ) {
+
+      plantRandomFlower();
+
+    }
+
+    for (let i = flowers.length - 1; i >= 0; i--) {
+
+      let flower = flowers[i];
+
+      p.noStroke();
+
+      p.fill(flower.color);
+
+
+      // Vertical petals
+
+      p.ellipse(
+        flower.x,
+        flower.y,
+        flower.size / 2,
+        flower.size
+      );
+
+
+      // Horizontal petals
+
+      p.ellipse(
+        flower.x,
+        flower.y,
+        flower.size,
+        flower.size / 2
+      );
+
+
+      // Yellow flower centre
+
+      p.fill(255, 204, 0);
+
+      p.circle(
+        flower.x,
+        flower.y,
+        flower.size / 2
+      );
+
+
+      // Wilting animation
+
+      flower.size *= 0.995;
+
+      flower.lifespan--;
+
+
+      // Remove wilted flowers
+
+      if (flower.lifespan <= 0) {
+
+        flowers.splice(i, 1);
+
+      }
+
+    }
+
+  };
+
+
+  // PLANT FLOWERS WHEN CLICKING
+
+  p.mousePressed = function(event) {
+
+    // Do not interfere with the console
+
+    if (
+      !event ||
+      event.target.closest(".console, button, a")
+    ) {
+
+      return;
+
+    }
+
+    flowers.push(
+
+      createFlower(
+        event.clientX,
+        event.clientY
+      )
+
+    );
+
+  };
+
+
+  // RESPONSIVE BACKGROUND
+
+  p.windowResized = function() {
+
+    p.resizeCanvas(
+      p.windowWidth,
+      p.windowHeight
+    );
+
+  };
+
+});
+
+// ========================================
+// WELCOME SUNRISE ANIMATION
+// ========================================
+
+// Reference:
+// https://p5js.org/tutorials/conditionals-and-interactivity/
+
+new p5(function(p) {
+
+    let sunHeight = 240;
+
+    let redVal = 35;
+    let greenVal = 15;
+    let blueVal = 85;
+
+    let sunriseCanvas;
+
+
+    p.setup = function() {
+
+        sunriseCanvas = p.createCanvas(360, 200);
+
+        sunriseCanvas.parent("welcome-animation");
+
+        p.noStroke();
+
+    };
+
+
+    p.draw = function() {
+
+        if (currentPage !== "welcome") {
+            return;
+        }
+
+
+        // SKY
+
+        p.background(redVal, greenVal, blueVal);
+
+
+        // SUN GLOW
+
+        p.fill(255, 180, 100, 60);
+
+        p.circle(180, sunHeight, 110);
+
+
+        // SUN
+
+        p.fill("#ffdf75");
+
+        p.circle(180, sunHeight, 80);
+
+
+        // FIRST MOUNTAIN
+
+        p.fill("#ac76d5");
+
+        p.triangle(
+            -60, 200,
+            90, 80,
+            240, 200
+        );
+
+
+        // SECOND MOUNTAIN
+
+        p.fill("#8659b5");
+
+        p.triangle(
+            130, 200,
+            275, 70,
+            430, 200
+        );
+
+
+        // FRONT MOUNTAIN
+
+        p.fill("#694891");
+
+        p.triangle(
+            -30, 200,
+            145, 120,
+            310, 200
+        );
+
+
+        // SUNRISE MOVEMENT
+
+        if (sunHeight > 60) {
+
+            sunHeight -= 0.6;
+
+        }
+
+
+        // SKY COLOUR TRANSITION
+
+        if (sunHeight < 200) {
+
+            if (redVal < 245) {
+                redVal += 0.9;
+            }
+
+            if (greenVal < 160) {
+                greenVal += 0.65;
+            }
+
+            if (blueVal < 210) {
+                blueVal += 0.55;
+            }
+
+        }
+
+    };
+
+
+    // CLICK TO RESTART THE SUNRISE
+
+    p.mousePressed = function() {
+
+    if (
+        p.mouseX >= 0 &&
+        p.mouseX < p.width &&
+        p.mouseY >= 0 &&
+        p.mouseY < p.height
+    ) {
+
+        sunHeight = 240;
+
+        redVal = 35;
+        greenVal = 15;
+        blueVal = 85;
+
+    }
+
+};
+
+});
