@@ -1,0 +1,409 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>THE PLAYROOM — Mati's World</title>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.11.3/p5.min.js"></script>
+</head>
+
+<body>
+
+  <main class="page">
+
+   
+
+    <header class="site-header">
+      <p class="top-note">MATILDE MORCHIO PRESENTS</p>
+      <h1>THE PLAYROOM<span>💜</span></h1>
+      <p class="subtitle">♡ MATI'S LITTLE WORLD ♡</p>
+      <p class="intro-line">Welcome to my own little world!</p>
+    </header>
+
+
+
+    <section class="console">
+
+      <div class="console-top">
+        <span class="brand">MATI'S WORLD ®</span>
+        <span class="power-light"></span>
+      </div>
+
+
+      
+
+      <div class="screen-frame">
+
+        <div class="screen">
+
+
+
+          <section class="screen-page active" id="welcome">
+
+            <div class="pixel-stars">✦　✧　✦</div>
+
+            <p class="screen-label">A LITTLE WORLD MADE BY</p>
+
+            <h2 class="welcome-logo">
+              MATI'S<br>PLAYROOM
+            </h2>
+
+            <p class="welcome-copy">
+              A little bit of me, a little bit of everything.
+            </p>
+
+            <button class="main-button" id="start-button">
+              ▶ PRESS START
+            </button>
+
+            <p class="blink">INSERT CURIOSITY HERE...</p>
+
+          </section>
+
+
+
+          <section class="screen-page" id="menu">
+
+            <p class="screen-label">♡ WELCOME TO MY WORLD ♡</p>
+            <h2>WHERE TO NEXT?</h2>
+
+            <div class="menu-grid">
+
+              <button class="menu-card" data-page="about">
+                <span>💗</span>
+                <strong>ABOUT ME</strong>
+                <small>Get to know me</small>
+              </button>
+
+              <button class="menu-card" data-page="story">
+                <span>🌍</span>
+                <strong>MY STORY</strong>
+                <small>Little facts & memories</small>
+              </button>
+
+              <button class="menu-card" data-page="creative">
+                <span>🎨</span>
+                <strong>CREATIVE SPACE</strong>
+                <small>My favourite part of me</small>
+              </button>
+
+              <button class="menu-card" data-page="game">
+                <span>🕹️</span>
+                <strong>PLAY WITH ME</strong>
+                <small>A little challenge</small>
+              </button>
+
+            </div>
+
+            <p class="menu-footer">SELECT A WORLD TO EXPLORE ✧</p>
+
+          </section>
+
+
+     
+
+          <section class="screen-page content-page" id="about">
+
+            <p class="screen-label">LEVEL 01 · GET TO KNOW ME</p>
+
+            <h2>Ciao, I'm Matilde! 💗</h2>
+
+            <div class="about-layout">
+
+              <div class="portrait">
+                <img src="me.jpeg" alt="Matilde's self portrait">
+                <p>with love! ♡</p>
+              </div>
+
+              <div class="about-text">
+
+                <p>
+                  I'm 20, originally from Italy, and a first-year
+                  student at Ravensbourne University.
+                </p>
+
+                <p>
+                  I've lived in Canada for four years, danced ballet
+                  for fourteen years, and always found happiness
+                  in creativity, beautiful places and little moments.
+                </p>
+
+                <p class="highlight">
+                  You can find me on a plane, or wandering around
+                  new cities, definitely never sitting still.
+                </p>
+
+              </div>
+
+            </div>
+
+            <button class="back-button" data-page="menu">
+              ← BACK TO MENU
+            </button>
+
+          </section>
+
+
+        
+
+          <section class="screen-page content-page" id="story">
+
+            <p class="screen-label">LEVEL 02 · MY MEMORIES</p>
+
+            <h2>My Story ✧</h2>
+
+            <p class="section-intro">
+              Some memories and facts about me!
+            </p>
+
+            <div class="fact-grid">
+
+              <article class="fact-card italy">
+                <span>🇮🇹</span>
+                <h3>An Italian at Heart</h3>
+                <p>My roots, my culture, my home.</p>
+                <small>Mamma mia! 🤌</small>
+              </article>
+
+              <article class="fact-card canada">
+                <span>🇨🇦</span>
+                <h3>Canadian Chapter</h3>
+                <p>I lived in Canada for 4 years.</p>
+                <small>My second home.</small>
+              </article>
+
+              <article class="fact-card pizza">
+                <span>🍕</span>
+                <h3>Pizza Lover</h3>
+                <p>Pizza, the greatest food ever!</p>
+                <small>Extra cheese, extra happiness!</small>
+              </article>
+
+              <article class="fact-card ballet">
+                <span>🩰</span>
+                <h3>14 Years of Ballet</h3>
+                <p>Discipline, movement and passion.</p>
+                <small>A part of me that will always stay.</small>
+              </article>
+
+              <article class="fact-card ocean">
+                <span>🌊</span>
+                <h3>Sea</h3>
+                <p>The beach is my happy place.</p>
+                <small>Anything close to water is my favourite place!</small>
+              </article>
+
+              <article class="fact-card birthday">
+                <span>🎂</span>
+                <h3>My Birthday</h3>
+                <p>2 March 2006</p>
+                <small>Twenty years of becoming me!</small>
+              </article>
+
+            </div>
+
+            <button class="back-button" data-page="menu">
+              ← BACK TO MENU
+            </button>
+
+          </section>
+
+
+          <!-- CREATIVE SPACE -->
+
+          <section class="screen-page content-page" id="creative">
+
+            <p class="screen-label">LEVEL 03 · MY FAVOURITE PART OF ME</p>
+
+            <h2>Creativity! 🎨</h2>
+
+            <div class="creative-card">
+
+              <div class="creative-icons">
+                <span>💗</span>
+                <span>🎨</span>
+                <span>✨</span>
+                <span>💜</span>
+              </div>
+
+              <p>
+                Creativity has always been a crucial part of my life,
+                from dance class to art projects. I believe creativity
+                is the best form of expression, which is why I chose
+                Ravensbourne University to develop my skills and find
+                my own path.
+              </p>
+
+              <div class="creative-note">
+                <span>♡</span>
+                ALWAYS CREATE SOMETHING THAT FEELS LIKE YOU.
+                <span>♡</span>
+              </div>
+
+            </div>
+
+            <button class="back-button" data-page="menu">
+              ← BACK TO MENU
+            </button>
+
+          </section>
+
+
+          <!-- CIRCLE CLICKER GAME -->
+
+          <section class="screen-page content-page" id="game">
+
+            <p class="screen-label">BONUS LEVEL · HAVE SOME FUN</p>
+
+            <h2>Circle Clicker! 🕹️</h2>
+
+            <p class="section-intro">
+              Catch the circle before time runs out!
+            </p>
+
+            <div class="game-stats">
+              <div> SCORE <strong id="score">0</strong></div>
+              <div> TIME <strong id="timer">30</strong></div>
+              <div> BEST <strong id="best-score">0</strong></div>
+            </div>
+
+            <div id="game-container">
+
+              <div id="game-message">
+                <span>✦</span>
+                <p>READY TO PLAY?</p>
+                <button id="game-start-button">START GAME</button>
+              </div>
+
+            </div>
+
+            <p class="game-hint">
+              CLICK THE CIRCLE AS FAST AS YOU CAN!
+            </p>
+
+            <button class="back-button" data-page="menu">
+              ← BACK TO MENU
+            </button>
+
+          </section>
+
+
+          <!-- RESULTS -->
+
+          <section class="screen-page" id="results">
+
+            <div class="pixel-stars">✦　★　✧</div>
+
+            <p class="screen-label">GAME COMPLETE</p>
+
+            <h2>WELL PLAYED! 💗</h2>
+
+            <div class="result-card">
+              <p>YOUR FINAL SCORE</p>
+              <strong id="final-score">0</strong>
+              <p>PERSONAL BEST: <span id="final-best">0</span></p>
+            </div>
+
+            <p id="result-message">Amazing job!</p>
+
+            <button class="main-button" id="again-button">
+              ↻ PLAY AGAIN
+            </button>
+
+            <button class="back-button" data-page="menu">
+              BACK TO MY WORLD
+            </button>
+
+          </section>
+
+
+          <!-- SECRET SCREEN -->
+
+          <section class="screen-page" id="secret">
+
+            <div class="pixel-stars">✦　♡　✦</div>
+
+            <h2>You found a secret!</h2>
+
+            <p class="secret-message">
+              Life is better when you make it your own little adventure.
+            </p>
+
+            <p>Thanks for visiting my world! 💜</p>
+
+            <button class="back-button" data-page="menu">
+              ← BACK TO MENU
+            </button>
+
+          </section>
+
+
+        </div>
+      </div>
+
+
+      <!-- CONSOLE CONTROLS -->
+
+      <div class="controls">
+
+        <div class="dpad">
+
+          <button class="dpad-up" aria-label="Up">▲</button>
+          <button class="dpad-left" aria-label="Left">◀</button>
+          <span class="dpad-center"></span>
+          <button class="dpad-right" aria-label="Right">▶</button>
+          <button class="dpad-down" aria-label="Down">▼</button>
+
+        </div>
+
+        <div class="action-buttons">
+
+          <button class="action-btn" id="b-button">B</button>
+          <button class="action-btn" id="a-button">A</button>
+
+        </div>
+
+      </div>
+
+
+      <!-- LOWER BUTTONS -->
+
+      <div class="bottom-controls">
+
+        <button id="select-button">SELECT</button>
+        <button id="console-start">START</button>
+
+      </div>
+
+
+      <!-- SPEAKER -->
+
+      <div class="speaker">
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+      </div>
+
+      <span class="console-star">✦</span>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+      <p>ALLA PROSSIMA! 🦋</p>
+      <small>MADE WITH ♡ BY MATILDE</small>
+    </footer>
+
+  </main>
+
+  <script src="sketch.js"></script>
+
+</body>
+</html>
+
